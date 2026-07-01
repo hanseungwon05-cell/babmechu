@@ -1,0 +1,7 @@
+# 로컬 미리보기용 개발 파일 (배포에는 불필요)
+.claude/
+
+# OS / 기타
+Thumbs.db
+.DS_Store
+*.zip

@@ -1,0 +1,353 @@
+/* ============================================================
+   밥메추 스타일시트 (모바일 앱 UI 컨셉)
+   - 폰 화면처럼 보이는 app-shell
+   - 선택한 항목이 확실히 티 나도록 강조 + 체크 표시
+   - 하단 고정 CTA 바
+   - 배경: 아이보리·크림 / 포인트: 코랄·주황
+   ============================================================ */
+
+:root {
+  --bg: #f3ece4;          /* 폰 바깥 주변 배경 */
+  --screen: #fff8f0;      /* 앱 화면 배경 (크림) */
+  --surface: #ffffff;     /* 카드 배경 */
+  --ink: #3d3530;         /* 기본 글자색 */
+  --ink-soft: #9a8d82;    /* 보조 글자색 */
+  --point: #ff7a45;       /* 포인트 (코랄·주황) */
+  --point-soft: #fff0e8;  /* 포인트 연한 배경 */
+  --point-deep: #e9602f;  /* 포인트 진한 색 */
+  --line: #efe5db;        /* 옅은 경계선 */
+  --shadow-card: 0 6px 18px rgba(214, 140, 90, 0.10);
+  --shadow-app: 0 24px 60px rgba(150, 110, 80, 0.22);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* 주의: html 전역 scroll-behavior:smooth 는 클릭 도중 좌표가 어긋나
+   선택이 안 되는 문제를 일으킬 수 있어 사용하지 않는다.
+   부드러운 스크롤이 필요한 곳(추천 결과)에서는 JS로 직접 처리한다. */
+
+body {
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+    system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* ===================== 앱 셸 (폰 프레임) ===================== */
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 440px;          /* 폰 화면 폭 */
+  min-height: 100vh;
+  background: var(--screen);
+  display: flex;
+  flex-direction: column;
+  /* 하단 고정바에 내용이 가려지지 않도록 여백 확보 */
+  padding-bottom: 110px;
+}
+
+/* 데스크톱에서는 폰처럼 둥근 모서리 + 그림자 + 위아래 여백 */
+@media (min-width: 480px) {
+  body { padding: 24px 0; align-items: flex-start; }
+  .app-shell {
+    min-height: calc(100vh - 48px);
+    border-radius: 36px;
+    box-shadow: var(--shadow-app);
+    overflow: hidden;
+  }
+}
+
+/* ===================== 상단 앱바 (sticky) ===================== */
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 248, 240, 0.85);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.appbar-logo {
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--point);
+}
+.appbar-sub { font-size: 13px; color: var(--ink-soft); }
+
+/* ===================== 시작 영역 (소개) ===================== */
+.hero { padding: 26px 20px 8px; }
+.hero-title { font-size: 25px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.35; }
+.hero-sub { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
+
+/* ===================== 본문 컨테이너 ===================== */
+.container { padding: 8px 16px 0; }
+
+/* ===================== 입력 영역 ===================== */
+.form { display: flex; flex-direction: column; gap: 14px; }
+
+.field {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 18px 16px;
+}
+.field-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.field-desc { font-size: 12px; color: var(--ink-soft); margin: 4px 0 13px; }
+
+/* 그룹별 선택 개수 배지 (선택 시 표시) */
+.count-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--point);
+  border-radius: 999px;
+  padding: 2px 9px;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.count-badge.show { opacity: 1; transform: scale(1); }
+
+/* 선택형 칩 묶음 */
+.options { display: flex; flex-wrap: wrap; gap: 9px; }
+
+/* 칩 버튼 기본 모양 */
+.chip {
+  position: relative;
+  font: inherit;
+  font-size: 14.5px;
+  cursor: pointer;
+  background: #fdfaf6;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 15px;
+  /* 누름 피드백은 크기(transform) 대신 색으로 — 클릭 영역이 변하지 않게.
+     transform:scale 을 쓰면 가장자리 클릭 시 커서가 칩 밖으로 빠져
+     선택이 안 되는 문제가 생긴다. */
+  transition: border-color 0.15s ease, background 0.15s ease,
+    color 0.15s ease, box-shadow 0.15s ease, filter 0.1s ease;
+}
+.chip:hover { border-color: #f3cbb5; }
+.chip:active { filter: brightness(0.94); }
+
+/* ★ 선택된 칩: 강하게 강조 (포인트 색 + 링 + 체크) */
+.chip.is-selected {
+  background: var(--point);
+  border-color: var(--point);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(255, 122, 69, 0.40);
+  padding-right: 34px;          /* 체크 표시 자리 확보 */
+}
+/* ★ 선택 시 오른쪽에 체크 동그라미 표시 → 골랐다는 게 확실히 보임 */
+.chip.is-selected::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--point);
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* 제외용 칩: 선택 시 회색 톤 (의미 구분), 체크 동그라미 색도 맞춤 */
+.chip-exclude.is-selected {
+  background: #6b6259;
+  border-color: #6b6259;
+  box-shadow: 0 6px 14px rgba(107, 98, 89, 0.35);
+}
+.chip-exclude.is-selected::after { color: #6b6259; }
+
+/* 직접 입력 칸 */
+.text-input {
+  width: 100%;
+  margin-top: 12px;
+  font: inherit;
+  font-size: 14.5px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fdfaf6;
+  color: var(--ink);
+}
+.text-input:focus { outline: none; border-color: var(--point); background: #fff; }
+
+/* 입력 영역 안 보조 리셋 버튼 */
+.inline-reset { display: flex; justify-content: center; margin-top: 4px; }
+
+/* ===================== 버튼 ===================== */
+.btn {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 20px;
+  transition: background 0.15s ease, filter 0.1s ease;
+}
+.btn:active { filter: brightness(0.95); }
+
+.btn-primary { background: var(--point); color: #fff; }
+.btn-primary:hover { background: var(--point-deep); }
+
+.btn-ghost {
+  background: #fff;
+  color: var(--ink-soft);
+  border: 1.5px solid var(--line);
+}
+.btn-ghost:hover { border-color: #e6d6c8; color: var(--ink); }
+
+/* ===================== 하단 고정 CTA 바 ===================== */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 440px;
+  z-index: 30;
+  background: rgba(255, 248, 240, 0.92);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-top: 1px solid var(--line);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* 데스크톱(폰 프레임)일 때 둥근 하단 모서리 맞춤 */
+@media (min-width: 480px) {
+  .bottom-bar { border-radius: 0 0 36px 36px; }
+}
+.bottom-count {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.bottom-count.has-selection { color: var(--point); }
+.btn-cta {
+  width: 100%;
+  font-size: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 18px rgba(255, 122, 69, 0.35);
+}
+
+/* ===================== 결과 영역 ===================== */
+.result { margin-top: 18px; scroll-margin-top: 70px; }
+
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  padding: 26px 20px;
+  text-align: center;
+  animation: pop 0.35s ease both;
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-badge {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--point);
+  background: var(--point-soft);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+.result-name {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 14px 0 6px;
+}
+.result-type { font-size: 13.5px; color: var(--ink-soft); }
+.result-reason {
+  font-size: 15.5px;
+  margin: 18px auto 0;
+  max-width: 360px;
+  color: var(--ink);
+}
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.meta-item {
+  flex: 1 1 130px;
+  background: #fdfaf6;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.meta-label { font-size: 11.5px; color: var(--ink-soft); }
+.meta-value { font-size: 15px; font-weight: 700; margin-top: 2px; }
+
+.alts { margin-top: 22px; }
+.alts-title {
+  font-size: 13px; font-weight: 700; color: var(--ink-soft);
+  margin-bottom: 10px; text-align: center;
+}
+.alts-list { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.alt-card {
+  flex: 1 1 130px;
+  max-width: 180px;
+  background: #fdfaf6;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+.alt-name { font-size: 17px; font-weight: 700; }
+.alt-info { font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+.result-actions .btn { width: 100%; }
+
+.notice {
+  background: var(--surface);
+  border: 1px dashed #e6c9b6;
+  border-radius: 18px;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* ===================== 푸터 ===================== */
+.footer {
+  text-align: center;
+  padding: 24px 20px 8px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}

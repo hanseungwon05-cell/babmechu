@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 모바일/데스크톱 반응형을 위한 뷰포트 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>밥메추 — 오늘 뭐 먹지?</title>
+  <!-- 스타일은 별도 파일(styles.css)로 분리, GitHub Pages 배포를 위해 상대 경로 사용 -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 앱 화면처럼 보이도록 전체를 폰 프레임(app-shell)으로 감싼다 -->
+  <div class="app-shell">
+
+  <!-- ======================= 상단 앱바 (sticky) ======================= -->
+  <div class="appbar">
+    <div class="appbar-logo">밥메추</div>
+    <div class="appbar-sub">오늘 뭐 먹지?</div>
+  </div>
+
+  <!-- ======================= 1. 시작 영역 (소개) ======================= -->
+  <header class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">지금 상황에 딱 맞는<br />메뉴를 골라드려요</h1>
+      <p class="hero-sub">조건을 톡톡 골라보세요. 안 골라도 괜찮아요!</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================= 2. 조건 선택(입력) 영역 ======================= -->
+    <form id="prefForm" class="form">
+
+      <!-- 1) 현재 기분 (단일 선택 / 라디오형 카드) -->
+      <section class="field">
+        <h2 class="field-title">지금 기분이 어때요?</h2>
+        <p class="field-desc">하나만 골라주세요. (선택 안 해도 괜찮아요)</p>
+        <div class="options" data-group="mood" data-type="single">
+          <button type="button" class="chip" data-value="행복함">😊 행복함</button>
+          <button type="button" class="chip" data-value="우울함">😔 우울함</button>
+          <button type="button" class="chip" data-value="피곤함">😪 피곤함</button>
+          <button type="button" class="chip" data-value="스트레스받음">😤 스트레스받음</button>
+          <button type="button" class="chip" data-value="아무거나">🙂 아무거나 괜찮음</button>
+        </div>
+      </section>
+
+      <!-- 2) 현재 날씨 (단일 선택) -->
+      <section class="field">
+        <h2 class="field-title">오늘 날씨는요?</h2>
+        <p class="field-desc">하나만 골라주세요.</p>
+        <div class="options" data-group="weather" data-type="single">
+          <button type="button" class="chip" data-value="더움">🔥 더움</button>
+          <button type="button" class="chip" data-value="추움">❄️ 추움</button>
+          <button type="button" class="chip" data-value="비">🌧️ 비가 옴</button>
+          <button type="button" class="chip" data-value="눈">🌨️ 눈이 옴</button>
+          <button type="button" class="chip" data-value="상관없음">🌤️ 상관없음</button>
+        </div>
+      </section>
+
+      <!-- 3) 1인당 예산 (단일 선택) -->
+      <section class="field">
+        <h2 class="field-title">1인당 예산은요?</h2>
+        <p class="field-desc">하나만 골라주세요.</p>
+        <div class="options" data-group="budget" data-type="single">
+          <button type="button" class="chip" data-value="5000">5,000원 이하</button>
+          <button type="button" class="chip" data-value="10000">10,000원 이하</button>
+          <button type="button" class="chip" data-value="15000">15,000원 이하</button>
+          <button type="button" class="chip" data-value="any">예산 상관없음</button>
+        </div>
+      </section>
+
+      <!-- 4) 식사 인원 / 상황 (단일 선택) -->
+      <section class="field">
+        <h2 class="field-title">누구와 함께 먹나요?</h2>
+        <p class="field-desc">하나만 골라주세요.</p>
+        <div class="options" data-group="situation" data-type="single">
+          <button type="button" class="chip" data-value="혼밥">🍚 혼밥</button>
+          <button type="button" class="chip" data-value="친구">👯 친구와 식사</button>
+          <button type="button" class="chip" data-value="모임">🎉 여러 명의 모임</button>
+          <button type="button" class="chip" data-value="데이트">💕 데이트</button>
+          <button type="button" class="chip" data-value="가족">👨‍👩‍👧 가족 식사</button>
+        </div>
+      </section>
+
+      <!-- 5) 선호 음식 종류 (다중 선택 / 체크박스형 카드) -->
+      <section class="field">
+        <h2 class="field-title">어떤 종류가 끌려요?</h2>
+        <p class="field-desc">여러 개 골라도 돼요.</p>
+        <div class="options" data-group="types" data-type="multi">
+          <button type="button" class="chip" data-value="한식">한식</button>
+          <button type="button" class="chip" data-value="중식">중식</button>
+          <button type="button" class="chip" data-value="일식">일식</button>
+          <button type="button" class="chip" data-value="양식">양식</button>
+          <button type="button" class="chip" data-value="분식">분식</button>
+          <button type="button" class="chip" data-value="패스트푸드">패스트푸드</button>
+          <button type="button" class="chip" data-value="디저트">디저트</button>
+        </div>
+      </section>
+
+      <!-- 6) 원하는 음식 특징 (다중 선택) -->
+      <section class="field">
+        <h2 class="field-title">어떤 느낌의 음식이 좋아요?</h2>
+        <p class="field-desc">여러 개 골라도 돼요.</p>
+        <div class="options" data-group="features" data-type="multi">
+          <button type="button" class="chip" data-value="매운">🌶️ 매운 음식</button>
+          <button type="button" class="chip" data-value="따뜻한">♨️ 따뜻한 음식</button>
+          <button type="button" class="chip" data-value="시원한">🧊 시원한 음식</button>
+          <button type="button" class="chip" data-value="국물">🍲 국물 음식</button>
+          <button type="button" class="chip" data-value="든든한">💪 든든한 음식</button>
+          <button type="button" class="chip" data-value="가벼운">🥗 가벼운 음식</button>
+        </div>
+      </section>
+
+      <!-- 7) 제외하고 싶은 음식/재료 (다중 선택 + 직접 입력) -->
+      <section class="field">
+        <h2 class="field-title">빼고 싶은 게 있나요?</h2>
+        <p class="field-desc">선택한 재료가 들어간 메뉴는 추천에서 제외돼요.</p>
+        <div class="options" data-group="excludes" data-type="multi">
+          <button type="button" class="chip chip-exclude" data-value="해산물">해산물</button>
+          <button type="button" class="chip chip-exclude" data-value="고기">고기</button>
+          <button type="button" class="chip chip-exclude" data-value="면">면</button>
+          <button type="button" class="chip chip-exclude" data-value="밥">밥</button>
+          <button type="button" class="chip chip-exclude" data-value="매운">매운 음식</button>
+          <button type="button" class="chip chip-exclude" data-value="국물">국물 음식</button>
+        </div>
+        <!-- 직접 입력: 쉼표로 여러 개 입력 가능 -->
+        <input
+          type="text"
+          id="excludeInput"
+          class="text-input"
+          placeholder="직접 입력 (예: 오이, 가지) — 쉼표로 구분"
+          autocomplete="off"
+        />
+      </section>
+
+      <!-- 입력 영역 안의 보조 버튼: 처음부터 다시 선택하기 -->
+      <div class="inline-reset">
+        <button type="button" id="resetBtn" class="btn btn-ghost">
+          처음부터 다시 선택하기
+        </button>
+      </div>
+
+      <!-- ======================= 4. 추천 결과(카드) 영역 ======================= -->
+      <section id="result" class="result" aria-live="polite"></section>
+
+      <footer class="footer">
+        <p>밥메추 · 조건에 맞춰 메뉴를 골라주는 작은 도우미</p>
+      </footer>
+
+      <!-- ======================= 3. 추천 버튼 (하단 고정바) ======================= -->
+      <div class="bottom-bar">
+        <!-- 현재 몇 개 골랐는지 실시간 표시 → 선택했다는 티가 확실히 남 -->
+        <div class="bottom-count" id="bottomCount">아직 고른 조건이 없어요</div>
+        <button type="submit" id="recommendBtn" class="btn btn-primary btn-cta">
+          오늘의 메뉴 추천받기
+        </button>
+      </div>
+    </form>
+  </main>
+
+  </div><!-- /app-shell -->
+
+  <!-- 로직은 별도 파일(script.js)로 분리 -->
+  <script src="script.js"></script>
+</body>
+</html>
