@@ -86,6 +86,11 @@ section { position: relative; }
 [data-reveal="right"]{ transform: translateX(56px); }
 [data-reveal].is-in { opacity: 1; transform: none; }
 
+/* Real studio renders (white background) blend seamlessly on light sections */
+.hero__product.is-real,
+.solution__product.is-real,
+.showcase__frame img.is-real { mix-blend-mode: multiply; }
+
 [data-delay="1"] { transition-delay: 0.08s; }
 [data-delay="2"] { transition-delay: 0.16s; }
 [data-delay="3"] { transition-delay: 0.24s; }

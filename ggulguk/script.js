@@ -8,6 +8,28 @@
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
+  /* ---------- 0. Image fallback ----------
+     Each product <img> points at the real render (e.g. assets/hero/hero-main.jpg)
+     and carries data-fallback="…svg". If the real file isn't uploaded yet (or
+     fails to load), we swap to the bundled SVG so nothing ever appears broken.
+     Upload the real files with the documented names → they show automatically. */
+  const wireFallbacks = () => {
+    document.querySelectorAll("img[data-fallback]").forEach((img) => {
+      const swap = () => {
+        if (img.dataset.fellback) return;
+        img.dataset.fellback = "1";
+        img.src = img.dataset.fallback;
+      };
+      if (img.complete && img.naturalWidth === 0) swap();
+      img.addEventListener("error", swap, { once: true });
+      // mark real renders so we can drop the "floating cutout" shadow if desired
+      img.addEventListener("load", () => {
+        if (!img.dataset.fellback) img.classList.add("is-real");
+      });
+    });
+  };
+  wireFallbacks();
+
   /* ---------- 1. Reveal on scroll ---------- */
   const revealEls = document.querySelectorAll("[data-reveal], .mask");
   if ("IntersectionObserver" in window && !prefersReduced) {
