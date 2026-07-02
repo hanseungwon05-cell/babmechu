@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-label="GGULGUK 측면 렌더">
+  <defs>
+    <linearGradient id="sbody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5dfec"/>
+    </linearGradient>
+    <linearGradient id="sacc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a8bff"/><stop offset="1" stop-color="#006CFF"/>
+    </linearGradient>
+    <radialGradient id="slens" cx="0.4" cy="0.34" r="0.8">
+      <stop offset="0" stop-color="#5aa0ff"/><stop offset="0.5" stop-color="#0b57d0"/><stop offset="1" stop-color="#06122b"/>
+    </radialGradient>
+    <linearGradient id="sintake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2534"/><stop offset="1" stop-color="#0a0f18"/>
+    </linearGradient>
+    <filter id="ssoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <ellipse cx="450" cy="540" rx="330" ry="34" fill="#9fb3cc" opacity="0.32" filter="url(#ssoft)"/>
+  <path d="M150 350 Q160 300 230 296 L690 320 Q740 324 740 372 L740 452 Q740 486 700 488 L200 488 Q150 486 150 440 Z" fill="url(#sbody)" stroke="#c7d2e0" stroke-width="2"/>
+  <path d="M150 360 Q150 400 195 410 L150 410 Z" fill="url(#sintake)"/>
+  <path d="M150 356 L150 430 Q150 448 175 450 L175 372 Q175 356 150 356 Z" fill="url(#sintake)"/>
+  <path d="M175 372 L175 450 L215 450 L215 380 Z" fill="url(#sintake)" opacity="0.85"/>
+  <rect x="560" y="250" width="120" height="62" rx="16" fill="url(#sbody)" stroke="#c7d2e0" stroke-width="2"/>
+  <circle cx="588" cy="281" r="20" fill="url(#slens)"/>
+  <path d="M170 330 Q430 292 700 330" fill="none" stroke="url(#sacc)" stroke-width="6" stroke-linecap="round"/>
+  <rect x="240" y="410" width="380" height="10" rx="5" fill="url(#sacc)" opacity="0.85"/>
+  <circle cx="300" cy="500" r="20" fill="#1b2534"/><circle cx="300" cy="500" r="8" fill="#4d6488"/>
+  <circle cx="560" cy="500" r="20" fill="#1b2534"/><circle cx="560" cy="500" r="8" fill="#4d6488"/>
+  <path d="M140 512 Q300 500 460 512 T760 512" fill="none" stroke="#8fbaff" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="GGULGUK 자율주행 해양 쓰레기 수거 로봇 히어로 렌더">
+  <defs>
+    <linearGradient id="bodyTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f4f7fb"/>
+      <stop offset="1" stop-color="#dbe4ef"/>
+    </linearGradient>
+    <linearGradient id="bodyFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2f8"/>
+      <stop offset="1" stop-color="#c3cede"/>
+    </linearGradient>
+    <linearGradient id="bodySide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e7edf5"/>
+      <stop offset="1" stop-color="#cdd8e6"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a8bff"/>
+      <stop offset="1" stop-color="#006CFF"/>
+    </linearGradient>
+    <radialGradient id="lens" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#5aa0ff"/>
+      <stop offset="0.5" stop-color="#0b57d0"/>
+      <stop offset="1" stop-color="#06122b"/>
+    </radialGradient>
+    <linearGradient id="intake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2534"/>
+      <stop offset="1" stop-color="#0a0f18"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <style>
+      @keyframes led { 0%,100%{opacity:.35} 50%{opacity:1} }
+      @keyframes ledGlow { 0%,100%{opacity:.15} 50%{opacity:.55} }
+      .led{ animation: led 3.4s ease-in-out infinite }
+      .ledGlow{ animation: ledGlow 3.4s ease-in-out infinite }
+    </style>
+  </defs>
+
+  <!-- soft contact shadow -->
+  <ellipse cx="600" cy="720" rx="360" ry="46" fill="#9fb3cc" opacity="0.35" filter="url(#soft)"/>
+
+  <!-- ===== BODY ===== -->
+  <g>
+    <!-- left pontoon (side) -->
+    <path d="M250 470 L250 560 Q250 610 320 620 L560 640 L560 470 Z" fill="url(#bodySide)"/>
+    <!-- front face -->
+    <path d="M560 470 L560 640 L900 610 Q960 604 960 552 L960 470 Z" fill="url(#bodyFront)"/>
+    <!-- top deck -->
+    <path d="M300 430 Q560 360 900 400 Q968 408 960 470 L560 470 L250 470 Q246 442 300 430 Z" fill="url(#bodyTop)"/>
+
+    <!-- collection intake mouth (front) -->
+    <path d="M598 512 L866 490 Q892 488 892 512 L892 566 Q892 586 866 588 L598 604 Q580 605 580 586 L580 530 Q580 514 598 512 Z" fill="url(#intake)"/>
+    <path d="M604 522 L860 502 L860 512 L604 532 Z" fill="#2b3a52" opacity="0.6"/>
+    <path d="M604 548 L860 532 L860 542 L604 558 Z" fill="#2b3a52" opacity="0.45"/>
+
+    <!-- accent seam along deck -->
+    <path d="M300 452 Q560 390 900 424" fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+
+    <!-- LED status strip (side) -->
+    <path class="ledGlow" d="M300 500 L540 508" stroke="url(#accent)" stroke-width="20" stroke-linecap="round" filter="url(#glow)"/>
+    <path class="led" d="M300 500 L540 508" stroke="url(#accent)" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- camera / sensor mast -->
+    <rect x="620" y="352" width="120" height="70" rx="18" fill="url(#bodyTop)"/>
+    <rect x="620" y="352" width="120" height="70" rx="18" fill="none" stroke="#c7d2e0" stroke-width="2"/>
+    <circle cx="700" cy="388" r="26" fill="url(#lens)"/>
+    <circle cx="691" cy="379" r="7" fill="#cfe2ff" opacity="0.85"/>
+    <circle cx="700" cy="388" r="26" fill="none" stroke="#0a1a35" stroke-width="2" opacity="0.4"/>
+
+    <!-- brand mark -->
+    <text x="430" y="452" font-family="Pretendard, system-ui, sans-serif" font-size="26" font-weight="800" letter-spacing="3" fill="#0b1830" opacity="0.55">GGULGUK</text>
+
+    <!-- subtle top highlight -->
+    <path d="M330 432 Q560 372 880 408" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- waterline ripple -->
+  <g opacity="0.55">
+    <path d="M210 636 Q400 620 600 636 T990 636" fill="none" stroke="#8fbaff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M250 664 Q440 652 640 666 T1000 660" fill="none" stroke="#bcd6ff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
