@@ -26,6 +26,12 @@
 
   <!-- ======================= 01 · HERO ======================= -->
   <header class="hero" id="top">
+    <!-- Optional MP4 background: drop assets/video/hero.mp4 (+ hero-poster.jpg).
+         Stays hidden until it can play, so the light gradient is the fallback. -->
+    <video class="hero__video" id="heroVideo" muted loop playsinline preload="metadata"
+           poster="assets/video/hero-poster.jpg">
+      <source src="assets/video/hero.mp4" type="video/mp4" />
+    </video>
     <div class="hero__inner">
       <div class="hero__copy" data-reveal="up">
         <h1 class="hero__title"><span class="accent">GGULGUK</span></h1>
@@ -164,7 +170,7 @@
         <div class="showcase__frames">
           <div class="showcase__frame active"><img src="assets/view-front.svg" alt="정면" /></div>
           <div class="showcase__frame"><img src="assets/view-side.svg" alt="측면" /></div>
-          <div class="showcase__frame"><img src="assets/view-water.svg" alt="바다 위" /></div>
+          <div class="showcase__frame"><img src="assets/ggulguk-hero.svg" alt="바다 위" /></div>
           <div class="showcase__frame"><img src="assets/view-land.svg" alt="육상 이동" /></div>
         </div>
         <div class="showcase__progress" id="showcaseDots">

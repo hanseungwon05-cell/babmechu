@@ -159,6 +159,35 @@ section { position: relative; }
 }
 .hero__inner { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); }
 
+/* Optional MP4 background — fades in only when it can actually play */
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 1.2s var(--ease);
+}
+.hero.video-on .hero__video { opacity: 1; }
+/* When a (typically dark) video plays, add a scrim + light text for legibility */
+.hero.video-on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(4, 18, 38, 0.55) 0%, rgba(4, 18, 38, 0.25) 45%, rgba(4, 18, 38, 0.6) 100%);
+  pointer-events: none;
+}
+.hero.video-on .hero__title,
+.hero.video-on .hero__desc { color: #fff; }
+.hero.video-on .hero__title .accent { color: #7fc0ff; }
+.hero.video-on .hero__tagline { color: rgba(255, 255, 255, 0.8); }
+.hero.video-on .scroll-cue { color: rgba(255, 255, 255, 0.85); }
+.hero.video-on .scroll-cue__mouse { border-color: rgba(255, 255, 255, 0.85); }
+
 .hero__copy {
   position: absolute;
   top: 2%;

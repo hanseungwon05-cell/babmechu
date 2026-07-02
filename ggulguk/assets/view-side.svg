@@ -1,29 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-label="GGULGUK 측면 렌더">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-label="GGULGUK 측면 렌더">
   <defs>
-    <linearGradient id="sbody" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5dfec"/>
-    </linearGradient>
-    <linearGradient id="sacc" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#3a8bff"/><stop offset="1" stop-color="#006CFF"/>
-    </linearGradient>
-    <radialGradient id="slens" cx="0.4" cy="0.34" r="0.8">
-      <stop offset="0" stop-color="#5aa0ff"/><stop offset="0.5" stop-color="#0b57d0"/><stop offset="1" stop-color="#06122b"/>
-    </radialGradient>
-    <linearGradient id="sintake" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1b2534"/><stop offset="1" stop-color="#0a0f18"/>
-    </linearGradient>
-    <filter id="ssoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+    <linearGradient id="sBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#eef2f8"/><stop offset="1" stop-color="#c9d4e3"/></linearGradient>
+    <linearGradient id="sBlack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3242"/><stop offset="1" stop-color="#10141c"/></linearGradient>
+    <linearGradient id="sMouth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#05090f"/><stop offset="1" stop-color="#1a2230"/></linearGradient>
+    <linearGradient id="sRing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67d0ff"/><stop offset="1" stop-color="#0a7bff"/></linearGradient>
+    <linearGradient id="sBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe0ff"/><stop offset="0.5" stop-color="#22a7ff"/><stop offset="1" stop-color="#0060e6"/></linearGradient>
+    <filter id="sGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="sSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+    <style>@keyframes gl{0%,100%{opacity:.3}50%{opacity:.7}}.gl{animation:gl 3s ease-in-out infinite}</style>
   </defs>
-  <ellipse cx="450" cy="540" rx="330" ry="34" fill="#9fb3cc" opacity="0.32" filter="url(#ssoft)"/>
-  <path d="M150 350 Q160 300 230 296 L690 320 Q740 324 740 372 L740 452 Q740 486 700 488 L200 488 Q150 486 150 440 Z" fill="url(#sbody)" stroke="#c7d2e0" stroke-width="2"/>
-  <path d="M150 360 Q150 400 195 410 L150 410 Z" fill="url(#sintake)"/>
-  <path d="M150 356 L150 430 Q150 448 175 450 L175 372 Q175 356 150 356 Z" fill="url(#sintake)"/>
-  <path d="M175 372 L175 450 L215 450 L215 380 Z" fill="url(#sintake)" opacity="0.85"/>
-  <rect x="560" y="250" width="120" height="62" rx="16" fill="url(#sbody)" stroke="#c7d2e0" stroke-width="2"/>
-  <circle cx="588" cy="281" r="20" fill="url(#slens)"/>
-  <path d="M170 330 Q430 292 700 330" fill="none" stroke="url(#sacc)" stroke-width="6" stroke-linecap="round"/>
-  <rect x="240" y="410" width="380" height="10" rx="5" fill="url(#sacc)" opacity="0.85"/>
-  <circle cx="300" cy="500" r="20" fill="#1b2534"/><circle cx="300" cy="500" r="8" fill="#4d6488"/>
-  <circle cx="560" cy="500" r="20" fill="#1b2534"/><circle cx="560" cy="500" r="8" fill="#4d6488"/>
-  <path d="M140 512 Q300 500 460 512 T760 512" fill="none" stroke="#8fbaff" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+  <ellipse cx="510" cy="540" rx="380" ry="34" fill="#9fb1c9" opacity="0.3" filter="url(#sSoft)"/>
+
+  <!-- hull body: intake at left, tapering rear at right -->
+  <path d="M150 300 Q150 250 210 246 L760 262 Q880 266 905 336 L905 400 Q905 452 830 458 L220 458 Q150 452 150 402 Z" fill="url(#sBody)" stroke="#c3cfdf" stroke-width="2"/>
+  <!-- top module -->
+  <rect x="470" y="210" width="210" height="60" rx="16" fill="url(#sBlack)"/>
+  <g stroke="#3c4657" stroke-width="3" stroke-linecap="round"><path d="M492 228h120"/><path d="M492 242h120"/><path d="M492 256h80"/></g>
+  <path d="M688 214 L706 178" stroke="#1b2230" stroke-width="5" stroke-linecap="round"/><circle cx="708" cy="174" r="6" fill="#22a7ff"/>
+  <!-- accent seam -->
+  <path d="M180 300 Q520 258 880 320" fill="none" stroke="#0a7bff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  <!-- front intake opening (left) -->
+  <path d="M150 320 Q150 300 176 300 L210 300 L210 452 L176 452 Q150 452 150 430 Z" fill="url(#sMouth)"/>
+  <path class="gl" d="M150 300 L210 300 M210 300 L210 452 M210 452 L150 452" fill="none" stroke="url(#sRing)" stroke-width="12" filter="url(#sGlow)"/>
+  <path d="M150 302 L210 302 M210 302 L210 450 M210 450 L150 450" fill="none" stroke="url(#sRing)" stroke-width="5"/>
+  <!-- side pod with blue bar -->
+  <rect x="300" y="392" width="150" height="86" rx="18" fill="url(#sBlack)"/>
+  <rect x="356" y="408" width="16" height="54" rx="8" fill="url(#sBar)"/>
+  <rect class="gl" x="356" y="408" width="16" height="54" rx="8" fill="url(#sBar)" filter="url(#sGlow)"/>
+  <!-- vents on rear top -->
+  <g stroke="#9aa8bd" stroke-width="4" stroke-linecap="round" opacity="0.8"><path d="M740 300h70"/><path d="M745 312h60"/></g>
+  <text x="540" y="380" font-family="Pretendard, system-ui, sans-serif" font-size="30" font-weight="800" fill="#0a7bff" opacity="0.9">GGULGUK</text>
+  <path d="M200 288 Q520 250 860 306" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  <!-- waterline -->
+  <path d="M120 486 Q320 474 520 486 T920 482" fill="none" stroke="#8fbaff" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
 </svg>

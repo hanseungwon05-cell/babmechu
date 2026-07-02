@@ -36,6 +36,20 @@
   const heroProduct = document.getElementById("heroProduct");
   const hero = document.querySelector(".hero");
 
+  /* Optional hero background video — enable only once it can actually play,
+     so a missing/blocked file silently falls back to the light gradient. */
+  const heroVideo = document.getElementById("heroVideo");
+  if (heroVideo && !prefersReduced) {
+    const enableVideo = () => hero.classList.add("video-on");
+    heroVideo.addEventListener("playing", enableVideo, { once: true });
+    heroVideo.addEventListener("canplaythrough", () => {
+      const play = heroVideo.play();
+      if (play && typeof play.catch === "function") play.catch(() => {});
+    });
+    // Kick off a load attempt; if the source 404s, nothing happens.
+    heroVideo.load();
+  }
+
   /* ---------- 4. Solution hotspots ---------- */
   const glowDot = document.getElementById("glowDot");
   const hotspots = document.querySelectorAll(".hotspot");
